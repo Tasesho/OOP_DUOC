@@ -1,99 +1,154 @@
 # Repository y DAO
 
-## Que es la capa repository y DAO
+Una aplicación necesita leer y guardar información, pero sus reglas de negocio no deberían depender de detalles como sentencias SQL, archivos JSON o una API externa. **DAO** y **Repository** son patrones que ayudan a separar esas responsabilidades.
 
-- Desacoplar: separa la logica del negocio de los detalles tecnicos de como se leen o guardan los datos
-- Reutilizar: permite usar los mismos metodos de acceso a datos desde diferentes partes de la aplicacion
-- escalar: Facilita el cambio de bases de datos o formato de persistencia sin tener que reescribir toda la UI.
+## Separar responsabilidades
 
-app javafx -> service layer -> modules -> repository -> DAO -> BD/API/JSON
+Una arquitectura sencilla para una aplicación JavaFX puede seguir este flujo:
 
+```text
+Vista JavaFX -> Controller -> Service -> Repository -> DAO/almacenamiento
+```
 
-## Que hace un DAO
+- **Vista:** presenta información y recibe acciones del usuario.
+- **Controller:** conecta los controles con las acciones de la aplicación.
+- **Service:** aplica reglas de negocio y coordina operaciones.
+- **Repository:** ofrece al dominio operaciones para consultar y guardar objetos.
+- **DAO o adaptador de persistencia:** implementa el acceso técnico a SQL, JSON u otra fuente.
 
-abstraccion y acceso directo a la base de datos
+No todas las aplicaciones necesitan cada capa. En un ejercicio pequeño, Repository y DAO podrían coincidir en una sola clase. La separación conviene cuando hace más claro el código o facilita sustituir y probar el almacenamiento.
 
-- Operaciones CRUD: maneja de forma directa crear, leerl actualizar y eliminar (Create, Read, Update, Delete)
-- Consultas especificas: ejecuta busquedas complejas o filtrados directamente contra las tablas o colecciones
-- Mapeo Basico: traduce registros de la base de datos a objetos de dominio simple.
-- ocultar detalles: encapsula todo el codigo SQL, librerias o APIs aislando la logica del negocio.
+## DAO: acceso a datos
 
-Ejemplo: Interface USuarioDAO
+DAO significa **Data Access Object**. Encapsula las operaciones técnicas para leer y escribir datos en una fuente concreta. Puede ejecutar SQL, llamar a una API o trabajar con archivos. Sus responsabilidades típicas incluyen:
 
-'''
-public interface UsuarioDao{
+- Operaciones CRUD: crear, leer, actualizar y eliminar registros.
+- Ejecutar consultas específicas de la fuente.
+- Convertir entre filas o documentos y objetos Java.
+- Ocultar detalles de conexión, consultas y formato.
 
-//create
-void guardar(Usuario usuario);
+Una interfaz DAO podría ser:
 
-//read
-Usuario buscarPorId(long id); List<Usuario>
-List<Usuario> obtenerTodos();
+```java
+import java.util.List;
+import java.util.Optional;
 
-//Update
-void actualizar(Usuario usuario)
-
-//delete
-void Eliminar(Long id);
+public interface UsuarioDao {
+    void guardar(Usuario usuario);
+    Optional<Usuario> buscarPorId(long id);
+    List<Usuario> obtenerTodos();
+    void actualizar(Usuario usuario);
+    void eliminar(long id);
 }
-'''
+```
 
-Contrato claro: La interfaz define que se puede hacer mientras que la clase de implementacion define el como. (SQL, JSON, etc)
+`Optional<Usuario>` expresa que una búsqueda puede no encontrar un usuario. Otra opción válida es devolver `null`, pero debe documentarse y manejarse correctamente. En una implementación JDBC, cada método podría abrir una conexión, ejecutar una consulta parametrizada, convertir el resultado y cerrar los recursos.
 
-Aislamiento: si cambias de base de datos MySQL, a un archivo JSON, solo necesitas crear una nueva implementacion, sin tocas la logica.
+Una interfaz permite crear implementaciones distintas:
 
-
-## Que hace un Repository
-
-medidor entre la persistencia de datos y la logica de negocio.
-
-- cerca del dominio: un repository no habla en termino de tablas o columnas SQL. sino de los objetos de tu aplicacion, oculta como y donde se obtienen realmente los datos.
-
-- orquestacion de DAOs: mientras un DAO pueda mapear a una sola tabla un repository puede llamar a multples DAOs para construir y devolver u objeto compejo con todas sus relaciones.
-
-- logica de Negocio Limpia: al Entregar objetos complejos y listos evita que el controller o el service tenan que hacer peticiones dispersas y ensamblar la informacion manualmente.
-
-## DAO vs Repositry
-
-diferecnias clave:
-
-- Nivel de abstraccion: DAO abstrae la persistenca d datos. Repository abstrae una coleccion de objetos del dominio.
-- proximidad al dato: DAO opera en bajo nivel, cerca de la 8D. Repository actua en alto nivel, cerca de la logica de negocio.
-- Orientacion: Dao suele estar orientado a tablas individuales. Rpository se orienta a objetos de negocio
-- Dependecia: un repository puede coordinar multiples DAOs para construir un objeto: un DAO nunca usa Repositories.
-
-### Comparativa Arquitectonica
-
-#### DAO
-- Enfoque principal: centrado en el almacenamiento y el mapeo directo a tablas de base de datos.
-- responsabilidad: Ocultar complejidad de consultas SQL, APis externar o lectura de archivos JSON.
-- Cuando Usar: para abstrar operaciones CRUD basicas. orientadas a una entidad individual o tabla simple.
-
-#### Repository
-- enfoque principal: centrado en simular una coleccion de objetos para el dominio de negocio.
-- responsabilidad: orquestar uno ovarios DAOs, para construir objetos complejos.
-- cuando usar: modelos de dominio ricos que agrupasn informacion de multiples fuentes o tablas.
-
-
-## integracion con JavaFX
-
-- controller Limpio: El constructor solo debe manejar interacciones de usuario, actualiar la vista y hacer vaidaciones simples. delega todo el calculo o guardado a la capa de service.
-
-- Consumidores de datos: controles  como Tablaview de observableList es de las listas devueltas por el repository, proveen sincronizaion automatica en la UI.
-
-- flujo unidereccional: respeta la jerarquia descendiente, un DAO nunca debe conocer a un controller y un controller nunca debe llamar a un DAO, saltandoce el service y repository
-
-ejemplo de controller (cero SQL)
-'''
-// El controler delega en el service.
-private UsuarioService servicio = new UsuarioService();
-
-@FXML
-public void cargarDatos() {
-//recibimos objetos de dominio puros
-List<Usuario> usuarios = service.obtenerTodosActivos();
-// alimentemos la UI directamente
-tablaUsuario.setItems(FXCollections.observableArrayList(usuarios));
+```java
+public class UsuarioJdbcDao implements UsuarioDao {
+    // Implementación con SQL/JDBC
 }
-'''
 
+public class UsuarioJsonDao implements UsuarioDao {
+    // Implementación con un archivo JSON
+}
+```
+
+El cambio de implementación no siempre es solo cambiar una clase: diferencias de consultas, transacciones, errores y capacidades también pueden requerir ajustes en capas superiores.
+
+## Repository: acceso desde el dominio
+
+Un Repository presenta una colección de objetos del dominio y ofrece operaciones que tienen sentido para la aplicación. Por ejemplo, `buscarUsuariosActivos()` expresa una intención del dominio, sin decir cómo se consulta la base de datos.
+
+```java
+import java.util.List;
+import java.util.Optional;
+
+public interface UsuarioRepository {
+    Optional<Usuario> buscarPorId(long id);
+    List<Usuario> buscarActivos();
+    void guardar(Usuario usuario);
+    void eliminar(long id);
+}
+```
+
+Una implementación puede delegar en un DAO, traducir resultados o coordinar varios componentes. En algunos diseños, el Repository implementa directamente SQL o accede directamente a JSON; en ese caso también cumple parte del rol de DAO. Los límites entre ambos patrones varían según el proyecto, así que importa más que cada responsabilidad esté clara que el nombre de la clase.
+
+No es obligatorio que un Repository coordine múltiples DAOs ni que un DAO corresponda siempre a una sola tabla. Son decisiones de diseño, no reglas universales.
+
+## DAO y Repository: diferencias prácticas
+
+| Aspecto | DAO | Repository |
+| --- | --- | --- |
+| Enfoque | Operaciones de acceso a una fuente de datos | Acceso a objetos y consultas del dominio |
+| Lenguaje de la API | Puede reflejar CRUD o detalles de persistencia | Expresa búsquedas y acciones útiles para la aplicación |
+| Implementación | SQL, archivo, API, mapeo de resultados | Puede delegar en DAO u ocultar la fuente directamente |
+| Consumidor habitual | Repository o capa de aplicación | Service |
+
+> **Idea clave:** DAO suele centrarse en cómo se leen y guardan los datos; Repository, en qué objetos y consultas necesita el dominio. Los patrones pueden combinarse o simplificarse según el tamaño del sistema.
+
+## Service y reglas de negocio
+
+Las reglas de negocio pertenecen normalmente a una capa de servicio, no al DAO. Por ejemplo, una regla que impide registrar un usuario con correo duplicado debería expresarse en el servicio o en el dominio. El DAO ejecuta la consulta o escritura que se le solicita.
+
+```java
+public class UsuarioService {
+    private final UsuarioRepository usuarios;
+
+    public UsuarioService(UsuarioRepository usuarios) {
+        this.usuarios = usuarios;
+    }
+
+    public void registrar(Usuario usuario) {
+        if (usuario.getCorreo() == null || usuario.getCorreo().isBlank()) {
+            throw new IllegalArgumentException("El correo es obligatorio");
+        }
+        usuarios.guardar(usuario);
+    }
+}
+```
+
+El ejemplo valida un dato antes de guardar. En un sistema real, la unicidad del correo también debería protegerse en el almacenamiento para evitar duplicados cuando hay operaciones simultáneas.
+
+## Integración con JavaFX
+
+El controlador recibe la acción de la interfaz y delega el trabajo. No debería construir consultas SQL ni leer archivos JSON directamente.
+
+```java
+public class UsuarioController {
+    private final UsuarioService servicio;
+
+    public UsuarioController(UsuarioService servicio) {
+        this.servicio = servicio;
+    }
+
+    @FXML
+    private TableView<Usuario> tablaUsuarios;
+
+    @FXML
+    public void cargarDatos() {
+        List<Usuario> usuarios = servicio.buscarActivos();
+        tablaUsuarios.setItems(FXCollections.observableArrayList(usuarios));
+    }
+}
+```
+
+En aplicaciones JavaFX reales, las operaciones lentas de base de datos o red no deben bloquear el hilo de interfaz. Se pueden ejecutar en una tarea en segundo plano y actualizar los controles en el hilo de JavaFX. También se deben presentar los errores de manera útil para el usuario.
+
+## Inyección de dependencias y pruebas
+
+Recibir el Repository por constructor (como en el ejemplo del servicio) permite probar el servicio con una implementación falsa, sin conectarse a una base de datos. También evita que el servicio cree internamente una implementación concreta.
+
+```java
+class UsuarioRepositoryEnMemoria implements UsuarioRepository {
+    // Implementación simple para una prueba o ejercicio
+}
+```
+
+En una aplicación mayor, un contenedor de dependencias puede crear e inyectar las implementaciones; en un ejercicio, basta con construir los objetos en el punto de inicio de la aplicación.
+
+## Resumen
+
+DAO encapsula detalles técnicos de persistencia; Repository ofrece operaciones de consulta y almacenamiento expresadas desde el dominio; Service coordina reglas de negocio; Controller conecta esas acciones con la interfaz. Mantén solo las capas que aportan claridad y procura que cada una tenga una responsabilidad comprensible.

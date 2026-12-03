@@ -1,64 +1,127 @@
-# Estructura de datos en java
+# Estructuras de datos en Java: arrays y colecciones
 
-## que diferencia hay entre un list y un array
+Las estructuras de datos permiten guardar y organizar varios valores en un programa. La elección depende de cómo se agregarán, consultarán y eliminarán esos valores.
 
-### array
-se sabe que un array parte desde 0 osea su indice, y tiene una longitud definida, tambien debe trabajarse con un puntero para saber en que casilla estoy, con un for loop debo tener un puntero iterando en cada casilla si quisiera recorrerlo, ES UNA ESTRUCTURA RIGIDA Y NO FLEXIBle
+## Arrays
 
-> una vez creado el array se queda asi, no es posible cambiarlo ya sea con el tipo de dato como el indice , int numeros[5] , osea un array de tipo entero de indice 5.
+Un **array** almacena una cantidad fija de elementos del mismo tipo. Sus posiciones se numeran desde cero y se consultan mediante un índice.
 
-### List
+```java
+String[] nombres = new String[3];
+nombres[0] = "Ana";
+nombres[1] = "Luis";
+nombres[2] = "Marta";
 
-una lista esta dada por una coleccion anidada, osea un paso de 1 en 1 que sigue continuamente, es una coleccion ordenada, mantiene el orden exacto en el que se insetran los elementos. el primer elementos esta en la  poscicion inicial. Permite duplicados, puedes almacenar el mismo objeto o valores identicos multiples veces, acceso por indice, loselementos se acceden de forma prescisa mediante un indice numerico basado en cero (0,1,2,3... n)
+System.out.println(nombres[0]); // Ana
+System.out.println(nombres.length); // 3
+```
 
-> implementaciones comunes, ArrayList rapida lectura y array dinamico. Linkedlist, rapida insercion/borrado,nodos enlazados.
-> no confuncdir con queues(filas) ya que se arecen pero en java son 2 estructuras distintas
+La longitud queda definida al crear el array: no se puede añadir una cuarta posición. Sí se pueden cambiar los valores guardados en sus posiciones. Si se necesita otra longitud, hay que crear otro array y copiar los datos, tarea que las colecciones suelen resolver por nosotros.
 
-### ArrayList
+Se puede recorrer con un `for` cuando se necesita el índice, o con `for-each` cuando basta con leer cada elemento:
 
-es una implementacion de List basada en un arreglo que crece automaticamente segun sea necesario, osea dinamico.
-- add(E e), aniade un elemento al final. Animal a = lista.get(0)
+```java
+for (int i = 0; i < nombres.length; i++) {
+    System.out.println(i + ": " + nombres[i]);
+}
 
+for (String nombre : nombres) {
+    System.out.println(nombre);
+}
+```
 
-### Map
+## `List` y `ArrayList`
 
-un map es una estructura de dato que esta dada por una clave y valor, donde por definicion map mapa1<int,string> estamos creando una estructura de dato con una clave numerica de tipo entero y un argumento de tipo string.
-- claves Unicas: un map no puede contener claves duplicadas. cada clave mapea un unico valor.
-- acceso por key. se accede a los elementos proporcionando su clave, no por un indice.
-- Busqueda rapida: ideal para buscar informacion rapidamente, cuando se conoce el identificador. ej HashMap.
-- 
-> tambien podemos instanciar mapas con objetos y su definicion sintaxica en java es hashMap()
+`List<E>` es una **interfaz** de la biblioteca de colecciones de Java. Describe una secuencia ordenada que permite acceder a sus elementos por índice y admite duplicados. `ArrayList<E>` es una implementación concreta de esa interfaz que utiliza un array redimensionable internamente.
 
-#### metodos principales map
+```java
+import java.util.ArrayList;
+import java.util.List;
 
-metodo | descripcion
-_____
-put(k, v) | aniade o actualiza el par clave-valor
-_____
-get(k)  | devuelve el valor de la clave especificada
-____
-containKey(k)  | retorna true si la clave ya existe
-____
-remove(k)  | elimina el par asociado a la clave.
-______________________
+List<String> nombres = new ArrayList<>();
+nombres.add("Ana");
+nombres.add("Luis");
+nombres.add("Ana"); // se permiten duplicados
 
+String primero = nombres.get(0);
+nombres.set(1, "Lucía");
+nombres.remove("Ana");
+int cantidad = nombres.size();
+```
 
+Conviene declarar la variable con el tipo de interfaz (`List`) y crear una implementación (`ArrayList`). Así se puede cambiar la implementación con menos cambios en el resto del programa.
 
- ## como diferenciar
+Los índices de una lista también parten en cero. A diferencia de un array, su tamaño puede cambiar con `add` y `remove`; se consulta con `size()`, no con `length`. `ArrayList` suele ser una buena opción general: ofrece acceso rápido por índice y agregar al final suele ser eficiente. Insertar o borrar elementos en medio puede requerir desplazar otros elementos.
 
- #### diferencia claves
+`LinkedList` es otra implementación de `List`, basada en nodos enlazados. No es automáticamente más rápida para insertar o borrar: localizar la posición por índice requiere recorrer nodos. Elige una implementación según el uso y las necesidades reales.
 
- - List: contrato general para colecciones ordenadas. admite duplicados.
- - ArrayList(Clase): implementacion d List usando arrays dinamicos.
- - Map(interfaz): Almacena pares Clave-Valor. Claves unicas, acceso rapido.
+### Array o lista: ¿cuál elegir?
 
-> Regla de oro: List para secuencas . map para buscar por un ID.
+| Necesidad | Opción habitual |
+| --- | --- |
+| Cantidad fija de elementos y estructura sencilla | Array |
+| Cantidad variable, operaciones cómodas y acceso por índice | `List` con `ArrayList` |
+| Búsqueda de un valor mediante una clave | `Map` |
+| Procesar elementos en orden de llegada | `Queue` |
 
+## `Map`: pares de clave y valor
 
-## recorriendo colecciones
+Un `Map<K, V>` relaciona una **clave** (`K`) con un **valor** (`V`). Cada clave es única; guardar de nuevo una clave reemplaza el valor anterior. Un mapa no se consulta por posición, sino por clave.
 
-formas de iterar, recorrer colecciones es escencial para procesar datos de nuestros animales y ejecutar operaciones sobre ellos.
+```java
+import java.util.HashMap;
+import java.util.Map;
 
-- for-each en list, la forma mas directa y legisble de recorrer elementos secuancialmente uno por uno.
-- entrySet() en Map, permite iterar accediendo tanto a la clave (identificador), como al valor(animal) simultaneamentente
-- alternativas en Map: usa keyset() si solo necesitas claves, o values() si solo necesitas los objetos animal.
+Map<Integer, String> alumnos = new HashMap<>();
+alumnos.put(101, "Ana");
+alumnos.put(102, "Luis");
+
+String nombre = alumnos.get(101); // Ana
+boolean existe = alumnos.containsKey(102); // true
+alumnos.put(101, "Ana Pérez"); // actualiza el valor
+alumnos.remove(102);
+```
+
+Los tipos genéricos indican el tipo de las claves y los valores. Para tipos primitivos se usan sus clases envolventes, por ejemplo `Integer` en vez de `int`.
+
+| Método | Para qué sirve |
+| --- | --- |
+| `put(clave, valor)` | Agrega o reemplaza el valor de una clave |
+| `get(clave)` | Obtiene el valor; devuelve `null` si no existe la clave |
+| `containsKey(clave)` | Comprueba si existe la clave |
+| `remove(clave)` | Elimina la clave y su valor |
+| `size()` | Devuelve la cantidad de pares |
+
+`HashMap` es una implementación común y no garantiza un orden de iteración. Si se necesita conservar el orden de inserción se puede usar `LinkedHashMap`; si se necesita ordenar por clave, `TreeMap`.
+
+## Recorrer listas y mapas
+
+El `for-each` es una forma clara de procesar una lista:
+
+```java
+for (String nombre : nombres) {
+    System.out.println(nombre);
+}
+```
+
+Para obtener clave y valor de un mapa al mismo tiempo, se recorre `entrySet()`:
+
+```java
+for (Map.Entry<Integer, String> entrada : alumnos.entrySet()) {
+    System.out.println(entrada.getKey() + " -> " + entrada.getValue());
+}
+```
+
+También se puede recorrer `keySet()` si solo interesan las claves, o `values()` si solo interesan los valores.
+
+## `List`, `Map` y `Queue` no son lo mismo
+
+- `List`: secuencia ordenada, acceso por índice y duplicados permitidos.
+- `Map`: asociaciones de clave y valor; las claves no se repiten.
+- `Queue`: elementos que normalmente se procesan según una política de fila, como primero en entrar, primero en salir.
+
+> **Regla práctica:** usa una lista para mantener una secuencia, un mapa para encontrar un valor por su identificador y una cola para administrar elementos pendientes.
+
+## Resumen
+
+Los arrays tienen longitud fija; una `ArrayList` puede crecer; un `Map` encuentra valores mediante claves. Elige la estructura que exprese mejor la operación principal del problema, y usa interfaces (`List`, `Map`, `Queue`) en los tipos de variables y parámetros cuando sea posible.
