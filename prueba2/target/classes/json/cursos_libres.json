@@ -1,0 +1,14 @@
+[
+  {
+    "inscritos": 25,
+    "codigo": "CUR-L01",
+    "duracionHoras": 20,
+    "cupoMaximo": 30
+  },
+  {
+    "inscritos": 10,
+    "codigo": "CUR-L02",
+    "duracionHoras": 16,
+    "cupoMaximo": 15
+  }
+]

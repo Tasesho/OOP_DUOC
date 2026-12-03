@@ -1,0 +1,18 @@
+[
+  {
+    "entidadCertificadora": "SENCE",
+    "evaluacionAlDia": false,
+    "diplomaEmitido": true,
+    "codigo": "CUR-C01",
+    "duracionHoras": 40,
+    "cupoMaximo": 25
+  },
+  {
+    "entidadCertificadora": "ChileValora",
+    "evaluacionAlDia": true,
+    "diplomaEmitido": false,
+    "codigo": "CUR-C02",
+    "duracionHoras": 60,
+    "cupoMaximo": 20
+  }
+]

@@ -1,0 +1,70 @@
+CAPACITACION - PROYECTO BASE EP3
+=================================
+
+Ejecución: clase cl.duoc.capacitacion.Launcher (o mvn javafx:run).
+Mientras no asignes tu implementación de CursoDAO, la ventana se abre
+y el área de mensajes indica que aún no hay una implementación asignada.
+
+
+ESTRUCTURA
+----------
+cl.duoc.capacitacion
+  Launcher, App              Inicio de la aplicación (no modificar).
+  model/                     Curso, CursoCertificado, CursoLibre, ConDiploma (no modificar).
+  dao/                       CursoDAO y PersistenciaException (no modificar).
+  conexion/ConexionBD        Datos de conexión: COMPLETAR.
+  controller/MainController  Controlador de la ventana: asignar el DAO
+                             (marca "EP3"); no modificar el resto.
+resources/cl/duoc/capacitacion/view
+  main-view.fxml             Ventana principal (no modificar).
+pom.xml                      Agregar el conector JDBC (marca "EP3").
+scripts/                     capacitacion_mysql.sql y capacitacion_oracle.sql:
+                             ejecuta el de tu motor (no modificar).
+
+
+MODELO
+------
+Curso (abstracta)
+  int getId() / void setId(int id)              0 mientras no está almacenado.
+  String getCodigo() / setCodigo(String)        No nulo ni vacío.
+  int getDuracion() / setDuracion(int)          Entre 4 y 200.
+  int getCupoMaximo() / setCupoMaximo(int)      Mayor que cero.
+  String getTipo()                              "Curso Certificado" o "Curso Libre".
+  double calcularCostoCurso()            Costo del curso, en pesos.
+  Los set lanzan IllegalArgumentException con un mensaje si el dato es inválido.
+
+CursoCertificado extends Curso implements ConDiploma
+  CursoCertificado(String codigo, int duracion, int cupoMaximo, String entidad, boolean evaluacionAlDia, boolean otorgaDiploma)
+  String getEntidad() / setEntidad(String)      No nulo ni vacío.
+  boolean isEvaluacionAlDia() / setEvaluacionAlDia(boolean)
+  boolean isOtorgaDiploma() / setOtorgaDiploma(boolean)
+  Costo: $85.000; +20% si la evaluación final no está al día.
+
+CursoLibre extends Curso
+  CursoLibre(String codigo, int duracion, int cupoMaximo, int inscritos)
+  int getInscritos() / setInscritos(int)        Mayor o igual que cero.
+  Costo: $45.000; +10% si los inscritos superan 20.
+
+ConDiploma (interfaz)
+  boolean isOtorgaDiploma()
+  void setOtorgaDiploma(boolean)
+
+
+ACCESO A DATOS
+--------------
+CursoDAO (interfaz)
+  List<Curso> obtenerTodos()   Todos los registros, cada uno como CursoCertificado o
+                             CursoLibre, con todos sus datos y su id.
+  void insertar(Curso x)       Guarda un registro nuevo (el id lo genera la BD).
+  void actualizar(Curso x)     Modifica el registro con el mismo id.
+  void eliminar(int id)      Elimina el registro con ese id.
+  Todas lanzan PersistenciaException si la operación no puede completarse.
+
+PersistenciaException(String mensaje)
+PersistenciaException(String mensaje, Throwable causa)
+  La ventana muestra getMessage() en el área de mensajes.
+
+ConexionBD
+  static Connection getConnection() throws SQLException
+  Entrega una conexión abierta con los datos URL, USUARIO y CLAVE.
+  Quien la utiliza debe cerrarla.
