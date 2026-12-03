@@ -1,0 +1,64 @@
+# Estructura de datos en java
+
+## que diferencia hay entre un list y un array
+
+### array
+se sabe que un array parte desde 0 osea su indice, y tiene una longitud definida, tambien debe trabajarse con un puntero para saber en que casilla estoy, con un for loop debo tener un puntero iterando en cada casilla si quisiera recorrerlo, ES UNA ESTRUCTURA RIGIDA Y NO FLEXIBle
+
+> una vez creado el array se queda asi, no es posible cambiarlo ya sea con el tipo de dato como el indice , int numeros[5] , osea un array de tipo entero de indice 5.
+
+### List
+
+una lista esta dada por una coleccion anidada, osea un paso de 1 en 1 que sigue continuamente, es una coleccion ordenada, mantiene el orden exacto en el que se insetran los elementos. el primer elementos esta en la  poscicion inicial. Permite duplicados, puedes almacenar el mismo objeto o valores identicos multiples veces, acceso por indice, loselementos se acceden de forma prescisa mediante un indice numerico basado en cero (0,1,2,3... n)
+
+> implementaciones comunes, ArrayList rapida lectura y array dinamico. Linkedlist, rapida insercion/borrado,nodos enlazados.
+> no confuncdir con queues(filas) ya que se arecen pero en java son 2 estructuras distintas
+
+### ArrayList
+
+es una implementacion de List basada en un arreglo que crece automaticamente segun sea necesario, osea dinamico.
+- add(E e), aniade un elemento al final. Animal a = lista.get(0)
+
+
+### Map
+
+un map es una estructura de dato que esta dada por una clave y valor, donde por definicion map mapa1<int,string> estamos creando una estructura de dato con una clave numerica de tipo entero y un argumento de tipo string.
+- claves Unicas: un map no puede contener claves duplicadas. cada clave mapea un unico valor.
+- acceso por key. se accede a los elementos proporcionando su clave, no por un indice.
+- Busqueda rapida: ideal para buscar informacion rapidamente, cuando se conoce el identificador. ej HashMap.
+- 
+> tambien podemos instanciar mapas con objetos y su definicion sintaxica en java es hashMap()
+
+#### metodos principales map
+
+metodo | descripcion
+_____
+put(k, v) | aniade o actualiza el par clave-valor
+_____
+get(k)  | devuelve el valor de la clave especificada
+____
+containKey(k)  | retorna true si la clave ya existe
+____
+remove(k)  | elimina el par asociado a la clave.
+______________________
+
+
+
+ ## como diferenciar
+
+ #### diferencia claves
+
+ - List: contrato general para colecciones ordenadas. admite duplicados.
+ - ArrayList(Clase): implementacion d List usando arrays dinamicos.
+ - Map(interfaz): Almacena pares Clave-Valor. Claves unicas, acceso rapido.
+
+> Regla de oro: List para secuencas . map para buscar por un ID.
+
+
+## recorriendo colecciones
+
+formas de iterar, recorrer colecciones es escencial para procesar datos de nuestros animales y ejecutar operaciones sobre ellos.
+
+- for-each en list, la forma mas directa y legisble de recorrer elementos secuancialmente uno por uno.
+- entrySet() en Map, permite iterar accediendo tanto a la clave (identificador), como al valor(animal) simultaneamentente
+- alternativas en Map: usa keyset() si solo necesitas claves, o values() si solo necesitas los objetos animal.

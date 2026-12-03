@@ -1,0 +1,93 @@
+# Persistencia
+como yo hgo que esa informacion persista en el tiempo, cmounmente usand una base de datos, en este caso se usa el formato de archivo .JSON 
+
+##  Persistenca con JSON
+
+usando la applicacion de JavaFX. se crea un ciclo, 
+
+1. tengo la APp en JAVAFX , con intefaz y controladores.
+ (luego maneja en memoria)
+2. Objeto en java (guardado en memoria RAM)
+   (luego serializa)
+3. Formato JSON, texto estructurado
+   (Escibre en el disco)
+4. Almacenamiento disco
+   (lee y restaura la app de JavaFX)
+
+beneficios de esto. 
+- Es simple, implementacion directa sin base de datos complejas ni configuraciones pesadas.
+- Legible, formato basado en texto plano, facil de leer, y depurar manualmente por humanos.
+- portable, estandar universal compatible con casi cualquier leguaje o plataforma.
+
+
+## Estructura de JSON y Java.
+
+- claves y valores basicos: los tipos primitivos(int, boolean y strings) en java se maean directamente a pares clave-valor ("clave": valor)
+- Array y listas: las colecciones (como List<String>) y arras se convierten automaticamente en arreglos JSON entre corchetes []
+- Objetos anidados: si una clase contiene referencias a tora clase (ej. perfil), se genera un ojeto JSON anidado encerrado entre llaves {}
+
+
+comparacion visual: clase JAVA vs JSON
+#### JAVA
+´´´
+class Usuario {
+    String nombre = "Ana";
+    int edad = 28;
+    List<String> roles = List.of("Admin");
+    Perfil perfil = now Perfil("Pro");
+´´´
+
+#### JSON
+´´´
+{
+    "nombre" : "Ana",
+    "edad" : 28,
+    "roles" : ["Admin"],
+    "perfil" : { "tipo : "Pro" }
+}
+´´´
+
+## Seralizar y deserializar
+
+1. cuando serializar?
+    al cerrar la app o pulsar guardar. convierte el estafo actial de la UI a JSON.
+2. cuando deserializar?
+   al iniciar la app en (init().) lee el JSON y restaura datos en los controles
+3. metodo toJson()
+   transforma un objeto java a string. rapido y directo usando la libreria Gson.
+4. metodo fromJson()
+   reconstruye un objeto indcando su lcase destino (clase.class)
+
+
+Objeto java -> toJSon()  Texto JSON
+            <- fromJson()
+
+## Guardar y leer archivos JSON
+
+flujo de 4 pasos Guardar y leer.
+
+1. Serializar: gson.toJson()
+2. escribir: Files.writeString()
+3. leer: Files.readString()
+4. deserializar: gson.fromJson()
+
+- rutas y archivos: usa path.of("tareas.json") para rutas relativas al proyecto. para apps reales, guarda en la carpeta local del usuario o AppData para evitar conflictos.
+- Codificacion UTF-8: siempre infica StandartCharsets.UTF_8 al usar Files. Asi evitaras que los acentos o la ñ se corrompan al abrir la app en otros ordenadores.
+- Manejo de IOException: atra la exepcion IOException la primera vez que abras tu app, el archivo no existira y si intentas leerlo el programa fallara si no manejas ese error.
+
+## Gson y JACKSON
+
+- Facilidad de uso: Gson serializa objetos diretamente sin requerir anotaciones coplejas ni metodos getter/setter
+- Flexibilidad: JAckson ofrece un contrl granular del mapeo y maneja de forma eficiente jerarquias complejas.
+- ecosistema: jackson es el estandar en servidores (Spring); Gson domina en scripts y aplicaciones de escritorio.
+
+### Gson.
+- curava de aprendizaje: baja. configuracion casi nula, exelecnte para protoripos.
+- ejemplo de codigo: gson.toJson(miObjeto);
+- cuando elegir: aplicaciones de JavaFX y guardado de archvios simples.
+
+### Jackson.
+- curva de aprendizaje: Media/Alta. requiere aprender sus anotaciones y modulos.
+- ejemplo de codigo: mapper.writeValue(file, obj);
+- cuando elegir: sistema empresariales compleos y dearrollo de APIs REST.
+

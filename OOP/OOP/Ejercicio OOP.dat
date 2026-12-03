@@ -1,0 +1,47 @@
+//Ejercicio 1 FAcil
+
+public class TerminalProfile {
+
+    private String nombreUsuario;
+    private String temaHex;
+    private int opacidad;
+
+    public TerminalProfile(){
+        nombreUsuario = "tase";
+        temaHex = "#ff71ce";
+        opacidad = 100;
+    }
+    
+    public TerminalProfile(String nombreUsuario1, String temaHex, int opacidad){
+        nombreUsuario = nombreUsuario1;
+        this.temaHex = temaHex;
+        this.opacidad = opacidad;
+    }
+
+    public String getNombreUser(){
+        return nombreUsuario;
+        }
+
+    public String getTemaHex(){
+        return temaHex;
+    }
+
+    public int getOpacidad(){
+        return opacidad;
+    }
+
+    public void setNombreUser(String User){
+        this.nombreUsuario = User ;
+        }
+
+    public void setTemaHex(String hex){
+        this.temaHex = hex;
+        }
+
+    public void setOpacidad(int opa){
+        if (opa >= 0 && opa <= 100){
+            this.opacidad = opa;
+        }
+        else {System.out.println("Valor invalido, debe ser entre 0 y 100")}
+    }
+}

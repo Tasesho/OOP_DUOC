@@ -1,0 +1,99 @@
+# Repository y DAO
+
+## Que es la capa repository y DAO
+
+- Desacoplar: separa la logica del negocio de los detalles tecnicos de como se leen o guardan los datos
+- Reutilizar: permite usar los mismos metodos de acceso a datos desde diferentes partes de la aplicacion
+- escalar: Facilita el cambio de bases de datos o formato de persistencia sin tener que reescribir toda la UI.
+
+app javafx -> service layer -> modules -> repository -> DAO -> BD/API/JSON
+
+
+## Que hace un DAO
+
+abstraccion y acceso directo a la base de datos
+
+- Operaciones CRUD: maneja de forma directa crear, leerl actualizar y eliminar (Create, Read, Update, Delete)
+- Consultas especificas: ejecuta busquedas complejas o filtrados directamente contra las tablas o colecciones
+- Mapeo Basico: traduce registros de la base de datos a objetos de dominio simple.
+- ocultar detalles: encapsula todo el codigo SQL, librerias o APIs aislando la logica del negocio.
+
+Ejemplo: Interface USuarioDAO
+
+'''
+public interface UsuarioDao{
+
+//create
+void guardar(Usuario usuario);
+
+//read
+Usuario buscarPorId(long id); List<Usuario>
+List<Usuario> obtenerTodos();
+
+//Update
+void actualizar(Usuario usuario)
+
+//delete
+void Eliminar(Long id);
+}
+'''
+
+Contrato claro: La interfaz define que se puede hacer mientras que la clase de implementacion define el como. (SQL, JSON, etc)
+
+Aislamiento: si cambias de base de datos MySQL, a un archivo JSON, solo necesitas crear una nueva implementacion, sin tocas la logica.
+
+
+## Que hace un Repository
+
+medidor entre la persistencia de datos y la logica de negocio.
+
+- cerca del dominio: un repository no habla en termino de tablas o columnas SQL. sino de los objetos de tu aplicacion, oculta como y donde se obtienen realmente los datos.
+
+- orquestacion de DAOs: mientras un DAO pueda mapear a una sola tabla un repository puede llamar a multples DAOs para construir y devolver u objeto compejo con todas sus relaciones.
+
+- logica de Negocio Limpia: al Entregar objetos complejos y listos evita que el controller o el service tenan que hacer peticiones dispersas y ensamblar la informacion manualmente.
+
+## DAO vs Repositry
+
+diferecnias clave:
+
+- Nivel de abstraccion: DAO abstrae la persistenca d datos. Repository abstrae una coleccion de objetos del dominio.
+- proximidad al dato: DAO opera en bajo nivel, cerca de la 8D. Repository actua en alto nivel, cerca de la logica de negocio.
+- Orientacion: Dao suele estar orientado a tablas individuales. Rpository se orienta a objetos de negocio
+- Dependecia: un repository puede coordinar multiples DAOs para construir un objeto: un DAO nunca usa Repositories.
+
+### Comparativa Arquitectonica
+
+#### DAO
+- Enfoque principal: centrado en el almacenamiento y el mapeo directo a tablas de base de datos.
+- responsabilidad: Ocultar complejidad de consultas SQL, APis externar o lectura de archivos JSON.
+- Cuando Usar: para abstrar operaciones CRUD basicas. orientadas a una entidad individual o tabla simple.
+
+#### Repository
+- enfoque principal: centrado en simular una coleccion de objetos para el dominio de negocio.
+- responsabilidad: orquestar uno ovarios DAOs, para construir objetos complejos.
+- cuando usar: modelos de dominio ricos que agrupasn informacion de multiples fuentes o tablas.
+
+
+## integracion con JavaFX
+
+- controller Limpio: El constructor solo debe manejar interacciones de usuario, actualiar la vista y hacer vaidaciones simples. delega todo el calculo o guardado a la capa de service.
+
+- Consumidores de datos: controles  como Tablaview de observableList es de las listas devueltas por el repository, proveen sincronizaion automatica en la UI.
+
+- flujo unidereccional: respeta la jerarquia descendiente, un DAO nunca debe conocer a un controller y un controller nunca debe llamar a un DAO, saltandoce el service y repository
+
+ejemplo de controller (cero SQL)
+'''
+// El controler delega en el service.
+private UsuarioService servicio = new UsuarioService();
+
+@FXML
+public void cargarDatos() {
+//recibimos objetos de dominio puros
+List<Usuario> usuarios = service.obtenerTodosActivos();
+// alimentemos la UI directamente
+tablaUsuario.setItems(FXCollections.observableArrayList(usuarios));
+}
+'''
+

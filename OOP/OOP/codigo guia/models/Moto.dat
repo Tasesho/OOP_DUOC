@@ -1,0 +1,33 @@
+package model;
+
+import model.Vehiculo.Bocina;
+
+public class Moto extends Vehiculo implements Bocina{
+    
+    private boolean tieneParabrisas;
+
+    public Moto(String marca, String modelo, int velocidadMaxima, boolean tieneParabrisas) {
+        super(marca,modelo,velocidadMaxima);
+        this.tieneParabrisas=tieneParabrisas;
+    }
+
+    public boolean isTieneParabrisas() {
+        return tieneParabrisas;
+    }
+
+    public void hacerCaballito(){
+        System.out.println("la moto esta haciendo caballito");
+    }
+
+    @Override
+    public void desplazarse(){
+        System.out.println("La moto se desplaza entre calles y avenidas");
+
+    }
+    @Override
+    public void tocarBocina(){
+        System.out.println("Bocina de moto: bip bip");
+    }
+}
+
+

@@ -1,0 +1,32 @@
+package model;
+
+import model.Vehiculo.Bocina;;
+
+public class Auto extends Vehiculo implements Bocina {
+
+    private int cantidadPuertas;
+
+    public Auto(String marca, String modelo, int velocidadMaxima, int cantidadPuertas) {
+        super(marca,modelo,velocidadMaxima);
+        this.cantidadPuertas = cantidadPuertas;
+    }
+
+    public int getCantidadPuertas(){
+        return cantidadPuertas;
+    }
+
+    public void abrirMaletero(){
+        System.out.println("El maletero del auto esta abierto.");
+    }
+
+    @Override 
+    public void desplazarse() {
+        System.out.println("El auto se desplaza por la carretera");
+    }
+
+    @Override
+    public void tocarBocina(){
+        System.out.println("Bocina del auto: pi pi");
+    }
+
+}

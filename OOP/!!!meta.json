@@ -1,0 +1,350 @@
+{
+	"formatVersion": 2,
+	"appVersion": "0.95.0",
+	"files": [
+		{
+			"isClone": false,
+			"noteId": "DeZEbB3kJJVh",
+			"notePath": [
+				"DeZEbB3kJJVh"
+			],
+			"title": "OOP",
+			"notePosition": 20,
+			"prefix": null,
+			"isExpanded": true,
+			"type": "code",
+			"mime": "text/x-markdown",
+			"attributes": [
+				{
+					"type": "label",
+					"name": "iconClass",
+					"value": "bx bxs-folder",
+					"isInheritable": false,
+					"position": 10
+				}
+			],
+			"attachments": [],
+			"dirFileName": "OOP",
+			"children": [
+				{
+					"isClone": false,
+					"noteId": "3ulRlc8JZmeo",
+					"notePath": [
+						"DeZEbB3kJJVh",
+						"3ulRlc8JZmeo"
+					],
+					"title": "clase1",
+					"notePosition": 10,
+					"prefix": null,
+					"isExpanded": false,
+					"type": "text",
+					"mime": "text/html",
+					"attributes": [],
+					"format": "markdown",
+					"dataFileName": "clase1.md",
+					"attachments": []
+				},
+				{
+					"isClone": false,
+					"noteId": "FlpmSOshzxma",
+					"notePath": [
+						"DeZEbB3kJJVh",
+						"FlpmSOshzxma"
+					],
+					"title": "Class standart Java",
+					"notePosition": 20,
+					"prefix": null,
+					"isExpanded": false,
+					"type": "code",
+					"mime": "text/x-java",
+					"attributes": [],
+					"dataFileName": "Class standart Java.dat",
+					"attachments": []
+				},
+				{
+					"isClone": false,
+					"noteId": "xJt3wbnUu5kJ",
+					"notePath": [
+						"DeZEbB3kJJVh",
+						"xJt3wbnUu5kJ"
+					],
+					"title": "Ejercicio OOP",
+					"notePosition": 30,
+					"prefix": null,
+					"isExpanded": false,
+					"type": "code",
+					"mime": "text/x-java",
+					"attributes": [],
+					"dataFileName": "Ejercicio OOP.dat",
+					"attachments": []
+				},
+				{
+					"isClone": false,
+					"noteId": "KeVnFyuJTji4",
+					"notePath": [
+						"DeZEbB3kJJVh",
+						"KeVnFyuJTji4"
+					],
+					"title": "clase 2",
+					"notePosition": 40,
+					"prefix": null,
+					"isExpanded": false,
+					"type": "text",
+					"mime": "text/html",
+					"attributes": [
+						{
+							"type": "label",
+							"name": "iconClass",
+							"value": "bx bx-note",
+							"isInheritable": false,
+							"position": 10
+						}
+					],
+					"format": "markdown",
+					"dataFileName": "clase 2.md",
+					"attachments": []
+				},
+				{
+					"isClone": false,
+					"noteId": "S2wFXATWLlLM",
+					"notePath": [
+						"DeZEbB3kJJVh",
+						"S2wFXATWLlLM"
+					],
+					"title": "clase 3",
+					"notePosition": 50,
+					"prefix": null,
+					"isExpanded": false,
+					"type": "text",
+					"mime": "text/html",
+					"attributes": [
+						{
+							"type": "label",
+							"name": "iconClass",
+							"value": "bx bx-note",
+							"isInheritable": false,
+							"position": 10
+						}
+					],
+					"format": "markdown",
+					"dataFileName": "clase 3.md",
+					"attachments": []
+				},
+				{
+					"isClone": false,
+					"noteId": "yeJdQIxLTVTv",
+					"notePath": [
+						"DeZEbB3kJJVh",
+						"yeJdQIxLTVTv"
+					],
+					"title": "codigo guia",
+					"notePosition": 60,
+					"prefix": null,
+					"isExpanded": false,
+					"type": "code",
+					"mime": "text/x-java",
+					"attributes": [
+						{
+							"type": "label",
+							"name": "iconClass",
+							"value": "bx bxs-folder",
+							"isInheritable": false,
+							"position": 10
+						}
+					],
+					"attachments": [],
+					"dirFileName": "codigo guia",
+					"children": [
+						{
+							"isClone": false,
+							"noteId": "KwM61xGRwq1c",
+							"notePath": [
+								"DeZEbB3kJJVh",
+								"yeJdQIxLTVTv",
+								"KwM61xGRwq1c"
+							],
+							"title": "models",
+							"notePosition": 10,
+							"prefix": null,
+							"isExpanded": true,
+							"type": "code",
+							"mime": "text/x-java",
+							"attributes": [
+								{
+									"type": "label",
+									"name": "iconClass",
+									"value": "bx bxs-folder",
+									"isInheritable": false,
+									"position": 10
+								}
+							],
+							"attachments": [],
+							"dirFileName": "models",
+							"children": [
+								{
+									"isClone": false,
+									"noteId": "RRIJavyIHDhp",
+									"notePath": [
+										"DeZEbB3kJJVh",
+										"yeJdQIxLTVTv",
+										"KwM61xGRwq1c",
+										"RRIJavyIHDhp"
+									],
+									"title": "Vehiculo",
+									"notePosition": 10,
+									"prefix": null,
+									"isExpanded": false,
+									"type": "code",
+									"mime": "text/x-java",
+									"attributes": [],
+									"dataFileName": "Vehiculo.dat",
+									"attachments": []
+								},
+								{
+									"isClone": false,
+									"noteId": "22lfiucmCiOF",
+									"notePath": [
+										"DeZEbB3kJJVh",
+										"yeJdQIxLTVTv",
+										"KwM61xGRwq1c",
+										"22lfiucmCiOF"
+									],
+									"title": "Moto",
+									"notePosition": 20,
+									"prefix": null,
+									"isExpanded": false,
+									"type": "code",
+									"mime": "text/x-java",
+									"attributes": [],
+									"dataFileName": "Moto.dat",
+									"attachments": []
+								},
+								{
+									"isClone": false,
+									"noteId": "GJsMEfyKBYbG",
+									"notePath": [
+										"DeZEbB3kJJVh",
+										"yeJdQIxLTVTv",
+										"KwM61xGRwq1c",
+										"GJsMEfyKBYbG"
+									],
+									"title": "Auto",
+									"notePosition": 30,
+									"prefix": null,
+									"isExpanded": false,
+									"type": "code",
+									"mime": "text/x-java",
+									"attributes": [],
+									"dataFileName": "Auto.dat",
+									"attachments": []
+								}
+							]
+						},
+						{
+							"isClone": false,
+							"noteId": "RQ2aiCYB25B5",
+							"notePath": [
+								"DeZEbB3kJJVh",
+								"yeJdQIxLTVTv",
+								"RQ2aiCYB25B5"
+							],
+							"title": "Main",
+							"notePosition": 20,
+							"prefix": null,
+							"isExpanded": false,
+							"type": "code",
+							"mime": "text/x-java",
+							"attributes": [],
+							"dataFileName": "Main.dat",
+							"attachments": []
+						}
+					]
+				},
+				{
+					"isClone": false,
+					"noteId": "syVTgli1BKsh",
+					"notePath": [
+						"DeZEbB3kJJVh",
+						"syVTgli1BKsh"
+					],
+					"title": "clase 4",
+					"notePosition": 70,
+					"prefix": null,
+					"isExpanded": false,
+					"type": "code",
+					"mime": "text/x-markdown",
+					"attributes": [
+						{
+							"type": "label",
+							"name": "iconClass",
+							"value": "bx bx-note",
+							"isInheritable": false,
+							"position": 10
+						}
+					],
+					"dataFileName": "clase 4.mkd",
+					"attachments": []
+				},
+				{
+					"isClone": false,
+					"noteId": "XVJSF84pGsAa",
+					"notePath": [
+						"DeZEbB3kJJVh",
+						"XVJSF84pGsAa"
+					],
+					"title": "codigo colecciones vehiculos",
+					"notePosition": 80,
+					"prefix": null,
+					"isExpanded": false,
+					"type": "code",
+					"mime": "text/x-java",
+					"attributes": [],
+					"dataFileName": "codigo colecciones vehiculos.dat",
+					"attachments": []
+				},
+				{
+					"isClone": false,
+					"noteId": "X72bm4kEjQ30",
+					"notePath": [
+						"DeZEbB3kJJVh",
+						"X72bm4kEjQ30"
+					],
+					"title": "Persistencia y JSON",
+					"notePosition": 90,
+					"prefix": null,
+					"isExpanded": false,
+					"type": "code",
+					"mime": "text/x-markdown",
+					"attributes": [
+						{
+							"type": "label",
+							"name": "iconClass",
+							"value": "bx bx-note",
+							"isInheritable": false,
+							"position": 10
+						}
+					],
+					"dataFileName": "Persistencia y JSON.mkd",
+					"attachments": []
+				},
+				{
+					"isClone": false,
+					"noteId": "QepyUh66zhH0",
+					"notePath": [
+						"DeZEbB3kJJVh",
+						"QepyUh66zhH0"
+					],
+					"title": "Repository y DAO",
+					"notePosition": 100,
+					"prefix": null,
+					"isExpanded": false,
+					"type": "code",
+					"mime": "text/x-markdown",
+					"attributes": [],
+					"dataFileName": "Repository y DAO.mkd",
+					"attachments": []
+				}
+			]
+		}
+	]
+}

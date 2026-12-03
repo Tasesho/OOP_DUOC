@@ -1,0 +1,21 @@
+public class Animal {   //se crea la clase publica animal
+    
+    private String nombre;     //abstraccion y encapsulamiento , solo tomamos el nombre y la edad del animal, pero no tomamos su color de collar por ejemplo
+    private int edad;          //ademas las encapsulamos como atributos privados solo accequibles mediante metodos getters o setters.
+    
+    public Animal(String nombre, int edad) {  //creamos constructor con 2 argumentos correspondiendo los atributos presentados
+        this.nombre = nombre;                 //usamos la keyword 'this' para asignar la modificacion del **objeto** sea igual al atributo privado
+        this.edad = edad; 
+    }
+    
+    public void hablar() {                    //metodo publico de tipo void por lo que no retorna nada por si solo, lo usamos como un println 
+        System.out.println("El animal habla"); 
+    }
+    
+    public static void main(String[] args) {   //funcion principal
+        Animal a = new Animal("Pedrito", 4);  //se crea el objeto y se le establecen parametros iniciales
+        a.hablar();    //usamos el metodo 'hablar' para que ejecute la linea "El animal habla"
+    }
+
+}
+

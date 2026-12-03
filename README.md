@@ -10,6 +10,17 @@ El material está pensado como apoyo para estudiantes de la carrera: puedes leer
 2. [prueba2 — JavaFX, Maven y archivos JSON](prueba2/README.md): interfaz de escritorio, FXML, controladores y persistencia local con Gson.
 3. [prueba3 — SQL, JDBC y DAO](prueba3/README.md): base de datos relacional, consultas parametrizadas y separación del acceso a datos.
 
+## Apuntes de clases
+
+Los siguientes apuntes complementan los proyectos con conceptos de Java y POO. Puedes seguirlos en orden y luego revisar cómo se aplican en las evaluaciones:
+
+1. [Fundamentos de POO, clases y objetos, encapsulamiento, tipos y operadores](OOP/OOP/clase1.md)
+2. [Herencia, `super` y polimorfismo](OOP/OOP/clase%202.md)
+3. [Clases abstractas e interfaces](OOP/OOP/clase%203.md)
+4. [Colecciones en Java: arrays, List, ArrayList y Map](OOP/OOP/clase%204.mkd)
+5. [Persistencia con JSON, serialización y Gson/Jackson](OOP/OOP/Persistencia%20y%20JSON.mkd)
+6. [Patrones Repository y DAO, y su integración con JavaFX](OOP/OOP/Repository%20y%20DAO.mkd)
+
 ## Estructura del repositorio
 
 - `prueba1/`: primera evaluación. El proyecto Java está dentro de `EvParcial/`.

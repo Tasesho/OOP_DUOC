@@ -1,0 +1,233 @@
+import java.util.List;
+import java.util.Scanner;
+import java.util.ArrayList;
+
+
+import model.Auto;
+import model.Marca;
+import model.Modelo;
+import model.Moto;
+import model.Vehiculo;
+
+public class App {
+    @SuppressWarnings("unused")
+    public static void main(String[] args) throws Exception {
+        Scanner opcionIngresada = new Scanner(System.in);
+        Scanner datoIngresado = new Scanner(System.in);
+        int opcion = 0;
+
+        //creamos autos
+        Auto auto = new Auto();
+        Auto auto2 = new Auto();
+        Auto auto3 = new Auto();
+
+        //creamos motos
+        Moto moto = new Moto();
+        Moto moto2 = new Moto();
+        Moto moto3 = new Moto();
+
+        //cramos list de vehiculos
+        List<Vehiculo> listaAuto = new ArrayList<>();
+        do {
+            System.out.println("************ Vehiculos **************");
+            System.out.println("* 1 - Crear un Auto                 *");
+            System.out.println("* 2 - Crear una Moto                *");
+            System.out.println("* 3 - Agregar Exploración           *");
+            System.out.println("* 4 - Agregar Acrobacia             *");
+            System.out.println("* 5 - Listar Exploraciones          *");
+            System.out.println("* 6 - Listar Acrobacias             *");
+            System.out.println("* 7 - Recorrer lista de vehiculos   *");
+            System.out.println("* 8 - Salir                         *");
+            System.out.println("*************************************");
+            System.out.println("Ingrese una opción: "); 
+            opcion = opcionIngresada.nextInt();
+            // validacion de la opcion ingreada
+            if (opcion>=1 && opcion<=7){
+                //se desarrolla lo que cumple con la condicion
+                switch (opcion) {
+        
+                    case 1:
+                    // Crear un Auto
+                    auto.setId(1);
+                    auto.setEsNuevo(true);
+                    auto.setFechaFabricacion(new java.util.Date());
+                    Marca marca = new Marca();
+                    marca.setId(1);
+                    marca.setNombre("Toyota");
+                    auto.setMarca(marca);
+                    Modelo modelo = new Modelo();
+                    modelo.setId(1);
+                    modelo.setNombre("Corolla");
+                    modelo.setMarca(marca);
+                    auto.setModelo(modelo); 
+                    
+                    auto.setCantidadPuertas(4);
+                    auto.mostrarInformacion();
+                    listaAuto.add(auto);
+                    
+                    // Crear un Auto
+                    auto2.setId(2);
+                    auto2.setEsNuevo(false);
+                    auto2.setFechaFabricacion(new java.util.Date());
+                    Marca marca2 = new Marca();
+                    marca2.setId(2);
+                    marca2.setNombre("Subaru");
+                    auto2.setMarca(marca2);
+                    Modelo modelo2 = new Modelo();
+                    modelo2.setId(1);
+                    modelo2.setNombre("WRX");
+                    modelo2.setMarca(marca2);
+                    auto2.setModelo(modelo2); 
+                    
+                    auto2.setCantidadPuertas(2);
+                    auto2.mostrarInformacion();
+                    listaAuto.add(auto2);
+                    
+                    // Crear un Auto
+                    auto3.setId(3);
+                    auto3.setEsNuevo(true);
+                    auto3.setFechaFabricacion(new java.util.Date());
+                    Marca marca3 = new Marca();
+                    marca3.setId(3);
+                    marca3.setNombre("Ford");
+                    auto3.setMarca(marca3);
+                    Modelo modelo3 = new Modelo();
+                    modelo3.setId(1);
+                    modelo3.setNombre("Mustang");
+                    modelo3.setMarca(marca3);
+                    auto3.setModelo(modelo3); 
+                    
+                    auto3.setCantidadPuertas(4);
+                    auto3.mostrarInformacion();
+                    listaAuto.add(auto3);
+
+                    break;
+                    
+                case 2:
+                    // crear una Moto
+                    moto.setId(1);
+                    moto.setFechaFabricacion(new java.util.Date());
+                    Marca marcaMoto = new Marca();
+                    marcaMoto.setId(1);
+                    marcaMoto.setNombre("Honda");
+                    moto.setMarca(marcaMoto);
+                    Modelo modeloMoto = new Modelo();
+                    modeloMoto.setId(1);
+                    modeloMoto.setNombre("CBR600RR");
+                    modeloMoto.setMarca(marcaMoto);
+                    moto.setModelo(modeloMoto);
+                    moto.setTieneSidecar(false);
+                    moto.setCilindrada(600);
+                    moto.mostrarInformacion();
+                    listaAuto.add(moto);
+
+                    // crear una Moto
+                    moto2.setId(2);
+                    moto2.setFechaFabricacion(new java.util.Date());
+                    Marca marcaMoto2 = new Marca();
+                    marcaMoto2.setId(2);
+                    marcaMoto2.setNombre("Yamaha");
+                    moto2.setMarca(marcaMoto);
+                    Modelo modeloMoto2 = new Modelo();
+                    modeloMoto2.setId(1);
+                    modeloMoto2.setNombre("MT-09");
+                    modeloMoto2.setMarca(marcaMoto2);
+                    moto2.setModelo(modeloMoto2);
+                    moto2.setTieneSidecar(false);
+                    moto2.setCilindrada(1000);
+                    moto2.mostrarInformacion();
+                    listaAuto.add(moto2);
+                    
+
+                    // crear una Moto
+                    moto3.setId(3);
+                    moto3.setFechaFabricacion(new java.util.Date());
+                    Marca marcaMoto3 = new Marca();
+                    marcaMoto3.setId(3);
+                    marcaMoto3.setNombre("Harley-Davinson");
+                    moto3.setMarca(marcaMoto3);
+                    Modelo modeloMoto3 = new Modelo();
+                    modeloMoto3.setId(1);
+                    modeloMoto3.setNombre("Deadwood");
+                    modeloMoto3.setMarca(marcaMoto3);
+                    moto3.setModelo(modeloMoto3);
+                    moto3.setTieneSidecar(false);
+                    moto3.setCilindrada(800);
+                    moto3.mostrarInformacion();
+                    listaAuto.add(moto3);
+                    break;
+
+                    
+                case 3:
+                    // Agregar una exploracion al auto creado
+                    if (auto != null) {
+                        System.out.println("Ingrese la exploración realizada por el auto: ");
+                        String exploracion = datoIngresado.next(); // me captura texto hasta un espacio en blanco
+                        auto.explorarTerreno(auto, exploracion);
+                    } else {
+                        System.out.println("No se ha creado un auto aún.");
+                    }
+                    break;
+                case 4:
+                    // Agregar una acrobacia a la moto creada
+                    if (moto != null) {
+                        System.out.println("Ingrese la acrobacia realizada por la moto: ");
+                        String acrobacia = datoIngresado.next(); // me captura texto hasta un espacio en blanco
+                        moto.realizarAcrobacia(moto, acrobacia);
+                    } else {
+                        System.out.println("No se ha creado una moto aún.");
+                    }
+                    break;
+                case 5:
+                    // Listar todas las exploraciones realizadas
+                    auto.listarTerrenosExplorados(auto);
+                    break;
+                case 6:
+                    // Listar todas las acrobac1ias realizadas
+                    moto.listarAcrobacias(moto);
+                    break;
+                case 7:
+                    //listar todos los vehiculos creados
+                    for (Vehiculo a : listaAuto) {
+                        a.mostrarInformacion(a);
+                    }
+
+                case 8:
+                    System.out.println("Saliendo del programa...");
+                    break;
+               /* default: // dado el IF anterior, el defaul ya no aplica
+                    System.out.println("Opción no válida."); */ 
+            }
+            }else {
+                // se desarrollo lo que NO CUMPLE con la condición
+                System.out.println("Opción no válida. Vuelva a intentarlo");
+            }
+        } while (opcion != 7);
+        datoIngresado.close();
+        opcionIngresada.close();
+    }
+}
+
+
+//para el archivo Vehiculo.java
+
+// se sobre escribe el metodo anterior usando una firma distinta.     public void mostrarInformacion(Vehiculo a)
+
+    public void mostrarInformacion(Vehiculo a){
+        System.out.println("********** Datos del Vehículo Creado**********");
+        System.out.println("ID: " + a.id);
+        System.out.println("Fecha de Fabricación: " + a.fechaFabricacion);
+        if (marca != null) {
+            System.out.println("Marca del Vehículo: " + marca.getNombre());
+        } else {
+            System.out.println("Marca del Vehículo: No especificada");
+        }
+        if (modelo != null) {
+            System.out.println("Modelo: " + modelo.getNombre());
+            if (modelo.getMarca() != null) {
+                System.out.println("Marca del Modelo: " + modelo.getMarca().getNombre());
+            }
+        } else {
+            System.out.println("Modelo: No especificado");
+        }
+    }
